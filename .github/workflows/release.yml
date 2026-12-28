@@ -1,0 +1,17 @@
+name: release
+on:
+  push:
+    branches: [incoming]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          tag="build-$(sha256sum dbb-scan.apk | cut -c1-10)"
+          v=$(cat version); cp dbb-scan.apk "dbb-scan-$v.apk"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" dbb-scan.apk "dbb-scan-$v.apk" --title "DBB Scan (Test) $v, $(TZ=Asia/Kuala_Lumpur date '+%d %b %H:%M')" --notes "Android test app. Tap the file with the version number to download." --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
