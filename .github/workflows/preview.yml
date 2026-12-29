@@ -1,0 +1,15 @@
+name: preview
+on:
+  push:
+    branches: [preview]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release view preview-aa85760216 >/dev/null 2>&1 || gh release create preview-aa85760216 tapir-trove-preview-0.9.0.apk --prerelease --latest=false --title "Tapir Trove PREVIEW 0.9.0 (installs beside your app)" --notes "Test copy for trying sign-up. It does not replace your installed app."
+        env:
+          GH_TOKEN: ${{ github.token }}
