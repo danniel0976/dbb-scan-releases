@@ -1,0 +1,15 @@
+name: release-candidate
+on:
+  push:
+    branches: [candidate]
+permissions:
+  contents: write
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release view test-0.12.0-047c81c5e2 >/dev/null 2>&1 || gh release create test-0.12.0-047c81c5e2 tapir-trove-0.12.0-test-build.apk tapir-trove-0.12.0-beside-your-app.apk --prerelease --latest=false --title "Tapir Trove 0.12.0 TEST BUILD" --notes "Test app for 2 Jan. The test build updates your app; the beside-your-app build installs next to it. Your normal download is unchanged."
+        env:
+          GH_TOKEN: ${{ github.token }}
